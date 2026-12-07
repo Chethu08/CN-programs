@@ -1,0 +1,48 @@
+package a;
+
+import java.io.*;
+import java.net.*;
+
+public class RECEIVERSIDE {
+
+    public static void main(String[] args) throws Exception {
+
+        // Start receiver
+        ServerSocket server = new ServerSocket(5000);
+
+        System.out.println("Waiting for sender...");
+
+        // Accept sender connection
+        Socket socket = server.accept();
+
+        BufferedReader input =
+                new BufferedReader(
+                        new InputStreamReader(socket.getInputStream()));
+
+        PrintWriter output =
+                new PrintWriter(socket.getOutputStream(), true);
+
+        System.out.println("Sender connected.");
+        System.out.println("Waiting for frames...");
+
+        // Receive number of frames
+        int n = Integer.parseInt(input.readLine());
+
+        // Receive frames
+        for (int i = 0; i < n; i++) {
+
+            String frame = input.readLine();
+
+            System.out.println(
+                    "Received Frame " + (i + 1) + ": " + frame);
+        }
+
+        // Send acknowledgement
+        output.println(n);
+
+        System.out.println("Acknowledgement sent.");
+
+        socket.close();
+        server.close();
+    }
+}
